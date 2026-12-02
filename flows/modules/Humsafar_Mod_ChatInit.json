@@ -1,0 +1,216 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "Chat_Translation_Processor",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 40,
+      "y": 40
+    },
+    "ActionMetadata": {
+      "75699751-4710-414e-aec4-2b52fd3b037a": {
+        "position": {
+          "x": 761.6,
+          "y": 64.8
+        },
+        "children": [
+          "c035f0d0-1480-4a0c-8b0a-d70773c46aec"
+        ],
+        "fragments": {
+          "SetContactData": "c035f0d0-1480-4a0c-8b0a-d70773c46aec"
+        }
+      },
+      "c035f0d0-1480-4a0c-8b0a-d70773c46aec": {
+        "position": {
+          "x": 761.6,
+          "y": 64.8
+        },
+        "dynamicParams": []
+      },
+      "4e7d3bc5-5174-4e65-b175-23d14a0c10a3": {
+        "position": {
+          "x": 1314.4,
+          "y": 130.4
+        }
+      },
+      "Set_Chat_Prompt": {
+        "position": {
+          "x": 1008.8,
+          "y": 106.4
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "Chat_Translation_Processor": {
+        "position": {
+          "x": 186.4,
+          "y": 87.2
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "ChatProcessor": {
+            "LambdaProcessorARN": {
+              "displayName": "HumsafarTravels-ChatTranslationProcessor"
+            }
+          }
+        }
+      },
+      "Chat_Channel": {
+        "position": {
+          "x": 482.4,
+          "y": 76
+        },
+        "isFriendlyName": true
+      }
+    },
+    "Annotations": [],
+    "name": "Humsafar_Mod_ChatInit",
+    "description": "Current Working Lab",
+    "status": "published",
+    "settings": {},
+    "hash": {}
+  },
+  "Actions": [
+    {
+      "Parameters": {
+        "WisdomAssistantArn": "arn:aws:wisdom:ap-southeast-1:<AWS_ACCOUNT_ID>:assistant/15440820-9517-43d9-afe1-d3258539eaf4"
+      },
+      "Identifier": "75699751-4710-414e-aec4-2b52fd3b037a",
+      "Type": "CreateWisdomSession",
+      "Transitions": {
+        "NextAction": "c035f0d0-1480-4a0c-8b0a-d70773c46aec",
+        "Errors": [
+          {
+            "NextAction": "Set_Chat_Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "WisdomSessionArn": "$.Wisdom.SessionArn"
+      },
+      "Identifier": "c035f0d0-1480-4a0c-8b0a-d70773c46aec",
+      "Type": "UpdateContactData",
+      "Transitions": {
+        "NextAction": "Set_Chat_Prompt",
+        "Errors": [
+          {
+            "NextAction": "Set_Chat_Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "4e7d3bc5-5174-4e65-b175-23d14a0c10a3",
+      "Type": "EndFlowModuleExecution",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "MainMenuPrompt": "How can we help you today? Ask any question about Nishat or type talk to an agent, sales inquiry, or password reset."
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "Set_Chat_Prompt",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "4e7d3bc5-5174-4e65-b175-23d14a0c10a3",
+        "Errors": [
+          {
+            "NextAction": "4e7d3bc5-5174-4e65-b175-23d14a0c10a3",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ChatProcessor": {
+          "ProcessingEnabled": "True",
+          "LambdaProcessorARN": "arn:aws:lambda:ap-southeast-1:<AWS_ACCOUNT_ID>:function:HumsafarTravels-ChatTranslationProcessor",
+          "ChatProcessorSettings": {
+            "DeliverUnprocessedMessages": "False"
+          }
+        }
+      },
+      "Identifier": "Chat_Translation_Processor",
+      "Type": "UpdateContactMediaProcessing",
+      "Transitions": {
+        "NextAction": "Chat_Channel",
+        "Errors": [
+          {
+            "NextAction": "Chat_Channel",
+            "ErrorType": "NoMatchingError"
+          },
+          {
+            "NextAction": "Chat_Channel",
+            "ErrorType": "ChannelMismatch"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ChatBehavior": {
+          "ChatAnalyticsBehavior": {
+            "Enabled": "True",
+            "AnalyticsLanguage": "en-US",
+            "AnalyticsModes": [
+              "ContactLens"
+            ],
+            "ConversationalAnalyticsRedactionConfiguration": {
+              "Enabled": "True",
+              "RedactionMaskMode": "PII",
+              "RedactionResults": "RedactedAndOriginal"
+            },
+            "InFlightChatRedactionConfiguration": {
+              "Enabled": "False"
+            },
+            "SentimentConfiguration": {
+              "Enabled": "True"
+            }
+          }
+        }
+      },
+      "Identifier": "Chat_Channel",
+      "Type": "UpdateContactRecordingAndAnalyticsBehavior",
+      "Transitions": {
+        "NextAction": "75699751-4710-414e-aec4-2b52fd3b037a",
+        "Errors": [
+          {
+            "NextAction": "75699751-4710-414e-aec4-2b52fd3b037a",
+            "ErrorType": "NoMatchingError"
+          },
+          {
+            "NextAction": "75699751-4710-414e-aec4-2b52fd3b037a",
+            "ErrorType": "ChannelMismatch"
+          },
+          {
+            "NextAction": "75699751-4710-414e-aec4-2b52fd3b037a",
+            "ErrorType": "InFlightRedactionConfigurationFailed"
+          }
+        ]
+      }
+    }
+  ],
+  "Settings": {
+    "InputParameters": [],
+    "OutputParameters": [],
+    "Transitions": [
+      {
+        "DisplayName": "Success",
+        "ReferenceName": "Success",
+        "Description": ""
+      },
+      {
+        "DisplayName": "Error",
+        "ReferenceName": "Error",
+        "Description": ""
+      }
+    ]
+  }
+}

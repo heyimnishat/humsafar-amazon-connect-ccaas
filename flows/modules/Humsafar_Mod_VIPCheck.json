@@ -1,0 +1,200 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "StoreVIP_PIN",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 40,
+      "y": 40
+    },
+    "ActionMetadata": {
+      "Set_VIP_Result": {
+        "position": {
+          "x": 712.8,
+          "y": 252.8
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "Attributes": {
+            "is_vip": {
+              "useDynamic": true
+            }
+          }
+        },
+        "dynamicParams": [
+          "is_vip"
+        ]
+      },
+      "Check VIP Code": {
+        "position": {
+          "x": 486.4,
+          "y": 33.6
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "LambdaFunctionARN": {
+            "displayName": "HumsafarValidateVipPin"
+          },
+          "LambdaInvocationAttributes": {
+            "input_pin": {
+              "useDynamic": true
+            }
+          }
+        },
+        "dynamicMetadata": {
+          "input_pin": true
+        }
+      },
+      "4149868f-ad8a-498f-b712-feb22bfc3f6e": {
+        "position": {
+          "x": 961.6,
+          "y": 160.8
+        }
+      },
+      "VIP_PIN": {
+        "position": {
+          "x": 191.2,
+          "y": 304.8
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "Attributes": {
+            "VIP_PIN": {
+              "useDynamic": true
+            }
+          }
+        },
+        "dynamicParams": [
+          "VIP_PIN"
+        ]
+      },
+      "StoreVIP_PIN": {
+        "position": {
+          "x": 174.4,
+          "y": 26.4
+        },
+        "isFriendlyName": true,
+        "conditionMetadata": [],
+        "countryCodePrefix": "+1"
+      }
+    },
+    "Annotations": [],
+    "name": "Humsafar_Mod_VIPCheck",
+    "description": "Current Working Lab",
+    "status": "published",
+    "settings": {},
+    "hash": {}
+  },
+  "Actions": [
+    {
+      "Parameters": {
+        "Attributes": {
+          "is_vip": "$.External.is_vip"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "Set_VIP_Result",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "4149868f-ad8a-498f-b712-feb22bfc3f6e",
+        "Errors": [
+          {
+            "NextAction": "4149868f-ad8a-498f-b712-feb22bfc3f6e",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "LambdaFunctionARN": "arn:aws:lambda:ap-southeast-1:<AWS_ACCOUNT_ID>:function:HumsafarValidateVipPin",
+        "InvocationTimeLimitSeconds": "3",
+        "InvocationType": "SYNCHRONOUS",
+        "LambdaInvocationAttributes": {
+          "input_pin": "$.Attributes.VIP_PIN"
+        },
+        "ResponseValidation": {
+          "ResponseType": "STRING_MAP"
+        }
+      },
+      "Identifier": "Check VIP Code",
+      "Type": "InvokeLambdaFunction",
+      "Transitions": {
+        "NextAction": "Set_VIP_Result",
+        "Errors": [
+          {
+            "NextAction": "4149868f-ad8a-498f-b712-feb22bfc3f6e",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "4149868f-ad8a-498f-b712-feb22bfc3f6e",
+      "Type": "EndFlowModuleExecution",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "VIP_PIN": "$.StoredCustomerInput"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "VIP_PIN",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "Check VIP Code",
+        "Errors": [
+          {
+            "NextAction": "4149868f-ad8a-498f-b712-feb22bfc3f6e",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "StoreInput": "True",
+        "InputTimeLimitSeconds": "5",
+        "Text": "Welcome to Humsafar Travels. Please enter your 4-digit VIP code using your telephone keypad, or press pound to continue as a standard caller.",
+        "DTMFConfiguration": {
+          "DisableCancelKey": "False",
+          "InterdigitTimeLimitSeconds": "5"
+        },
+        "InputValidation": {
+          "CustomValidation": {
+            "MaximumLength": "4"
+          }
+        }
+      },
+      "Identifier": "StoreVIP_PIN",
+      "Type": "GetParticipantInput",
+      "Transitions": {
+        "NextAction": "VIP_PIN",
+        "Errors": [
+          {
+            "NextAction": "4149868f-ad8a-498f-b712-feb22bfc3f6e",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    }
+  ],
+  "Settings": {
+    "InputParameters": [],
+    "OutputParameters": [],
+    "Transitions": [
+      {
+        "DisplayName": "Success",
+        "ReferenceName": "Success",
+        "Description": ""
+      },
+      {
+        "DisplayName": "Error",
+        "ReferenceName": "Error",
+        "Description": ""
+      }
+    ]
+  }
+}

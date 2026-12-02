@@ -1,0 +1,560 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "Enable Buffering",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 319.2,
+      "y": 40.8
+    },
+    "ActionMetadata": {
+      "ar_AE": {
+        "position": {
+          "x": 1122.4,
+          "y": 34.4
+        },
+        "isFriendlyName": true,
+        "children": [
+          "ar_AE-sHYrh8Salm"
+        ],
+        "parameters": {
+          "TextToSpeechVoice": {
+            "languageCode": "ar-AE"
+          }
+        },
+        "overrideConsoleVoice": true,
+        "fragments": {
+          "SetContactData": "ar_AE-sHYrh8Salm"
+        },
+        "overrideLanguageAttribute": true
+      },
+      "ar_AE-sHYrh8Salm": {
+        "position": {
+          "x": 1122.4,
+          "y": 34.4
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "fr_FR": {
+        "position": {
+          "x": 830.4,
+          "y": 0
+        },
+        "isFriendlyName": true,
+        "children": [
+          "fr_FR-Mt8Y5g4Y4H"
+        ],
+        "parameters": {
+          "TextToSpeechVoice": {
+            "languageCode": "fr-FR"
+          }
+        },
+        "overrideConsoleVoice": true,
+        "fragments": {
+          "SetContactData": "fr_FR-Mt8Y5g4Y4H"
+        },
+        "overrideLanguageAttribute": true
+      },
+      "fr_FR-Mt8Y5g4Y4H": {
+        "position": {
+          "x": 830.4,
+          "y": 0
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "English_US": {
+        "position": {
+          "x": 588,
+          "y": -3.2
+        },
+        "isFriendlyName": true,
+        "children": [
+          "English_US-tv7MZrhDUG"
+        ],
+        "parameters": {
+          "TextToSpeechVoice": {
+            "languageCode": "en-US"
+          }
+        },
+        "overrideConsoleVoice": true,
+        "fragments": {
+          "SetContactData": "English_US-tv7MZrhDUG"
+        },
+        "overrideLanguageAttribute": true
+      },
+      "English_US-tv7MZrhDUG": {
+        "position": {
+          "x": 588,
+          "y": -3.2
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "a816f30c-6a2b-48ae-b521-b63fa77ca80a": {
+        "position": {
+          "x": 1598.4,
+          "y": 488
+        },
+        "children": [
+          "91b98994-c2a4-42ec-afbc-d55f4817b1eb"
+        ],
+        "fragments": {
+          "SetContactData": "91b98994-c2a4-42ec-afbc-d55f4817b1eb"
+        }
+      },
+      "91b98994-c2a4-42ec-afbc-d55f4817b1eb": {
+        "position": {
+          "x": 1598.4,
+          "y": 488
+        },
+        "dynamicParams": []
+      },
+      "6a7fa159-0429-4777-9d3b-c1fcdbc8e960": {
+        "position": {
+          "x": 1802.4,
+          "y": 283.2
+        }
+      },
+      "Set_AR_Prompt": {
+        "position": {
+          "x": 1476.8,
+          "y": 211.2
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "Set_FR_Prompt": {
+        "position": {
+          "x": 1134.4,
+          "y": 232
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "Set_EN_Prompt": {
+        "position": {
+          "x": 840,
+          "y": 208.8
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "Voice_Reporting": {
+        "position": {
+          "x": 1074.4,
+          "y": 500.8
+        },
+        "isFriendlyName": true
+      },
+      "SurveyFlow": {
+        "position": {
+          "x": 1341.6,
+          "y": 487.2
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "EventHooks": {
+            "CustomerRemaining": {
+              "displayName": "Humsafar_PostCallSurvey"
+            }
+          }
+        },
+        "contactFlow": {
+          "text": "Humsafar_PostCallSurvey",
+          "id": "arn:aws:connect:ap-southeast-1:<AWS_ACCOUNT_ID>:instance/<INSTANCE_ID>/contact-flow/8f6d5394-c75d-49cf-9702-a1050bae9f83"
+        }
+      },
+      "Lang Selection": {
+        "position": {
+          "x": 574.4,
+          "y": 216.8
+        },
+        "isFriendlyName": true,
+        "conditionMetadata": [
+          {
+            "id": "d6e54b3a-94eb-45ca-9d2f-a828f7955126",
+            "value": "1"
+          },
+          {
+            "id": "8c037aaa-04d1-4368-8f5f-fce3ec3e0d02",
+            "value": "2"
+          },
+          {
+            "id": "d0aff857-d38c-4f98-8d51-a7d34f9cdc06",
+            "value": "3"
+          }
+        ]
+      },
+      "Enable Buffering": {
+        "position": {
+          "x": 349.6,
+          "y": 219.2
+        },
+        "isFriendlyName": true,
+        "conditionMetadata": []
+      }
+    },
+    "Annotations": [],
+    "name": "Humsafar_Mod_VoiceLangInit",
+    "description": "Current Working Lab",
+    "status": "published",
+    "settings": {},
+    "hash": {}
+  },
+  "Actions": [
+    {
+      "Parameters": {
+        "TextToSpeechEngine": "Neural",
+        "TextToSpeechStyle": "None",
+        "TextToSpeechVoice": "Hala"
+      },
+      "Identifier": "ar_AE",
+      "Type": "UpdateContactTextToSpeechVoice",
+      "Transitions": {
+        "NextAction": "ar_AE-sHYrh8Salm",
+        "Errors": [
+          {
+            "NextAction": "Set_AR_Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "LanguageCode": "ar-AE"
+      },
+      "Identifier": "ar_AE-sHYrh8Salm",
+      "Type": "UpdateContactData",
+      "Transitions": {
+        "NextAction": "Set_AR_Prompt",
+        "Errors": [
+          {
+            "NextAction": "Set_AR_Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "TextToSpeechVoice": "Lea",
+        "TextToSpeechEngine": "Neural",
+        "TextToSpeechStyle": "None"
+      },
+      "Identifier": "fr_FR",
+      "Type": "UpdateContactTextToSpeechVoice",
+      "Transitions": {
+        "NextAction": "fr_FR-Mt8Y5g4Y4H",
+        "Errors": [
+          {
+            "NextAction": "Set_FR_Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "LanguageCode": "fr-FR"
+      },
+      "Identifier": "fr_FR-Mt8Y5g4Y4H",
+      "Type": "UpdateContactData",
+      "Transitions": {
+        "NextAction": "Set_FR_Prompt",
+        "Errors": [
+          {
+            "NextAction": "Set_FR_Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "TextToSpeechVoice": "Joanna",
+        "TextToSpeechEngine": "Neural",
+        "TextToSpeechStyle": "None"
+      },
+      "Identifier": "English_US",
+      "Type": "UpdateContactTextToSpeechVoice",
+      "Transitions": {
+        "NextAction": "English_US-tv7MZrhDUG",
+        "Errors": [
+          {
+            "NextAction": "Set_EN_Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "LanguageCode": "en-US"
+      },
+      "Identifier": "English_US-tv7MZrhDUG",
+      "Type": "UpdateContactData",
+      "Transitions": {
+        "NextAction": "Set_EN_Prompt",
+        "Errors": [
+          {
+            "NextAction": "Set_EN_Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "WisdomAssistantArn": "arn:aws:wisdom:ap-southeast-1:<AWS_ACCOUNT_ID>:assistant/15440820-9517-43d9-afe1-d3258539eaf4"
+      },
+      "Identifier": "a816f30c-6a2b-48ae-b521-b63fa77ca80a",
+      "Type": "CreateWisdomSession",
+      "Transitions": {
+        "NextAction": "91b98994-c2a4-42ec-afbc-d55f4817b1eb",
+        "Errors": [
+          {
+            "NextAction": "6a7fa159-0429-4777-9d3b-c1fcdbc8e960",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "WisdomSessionArn": "$.Wisdom.SessionArn"
+      },
+      "Identifier": "91b98994-c2a4-42ec-afbc-d55f4817b1eb",
+      "Type": "UpdateContactData",
+      "Transitions": {
+        "NextAction": "6a7fa159-0429-4777-9d3b-c1fcdbc8e960",
+        "Errors": [
+          {
+            "NextAction": "6a7fa159-0429-4777-9d3b-c1fcdbc8e960",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "6a7fa159-0429-4777-9d3b-c1fcdbc8e960",
+      "Type": "EndFlowModuleExecution",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "UserLang": "ar-AE",
+          "MainMenuPrompt": "مرحباً بكم في همسفر للسفر. للتحدث مع موظف اضغط 1، للاستفسار عن المبيعات اضغط 2، لإعادة تعيين كلمة المرور اضغط 3."
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "Set_AR_Prompt",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "Voice_Reporting",
+        "Errors": [
+          {
+            "NextAction": "Voice_Reporting",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "UserLang": "fr-FR",
+          "MainMenuPrompt": "Comment pouvons-nous vous aider aujourd'hui ? Posez vos questions sur Nishat, ou dites parler à un agent, demande commerciale, ou mot de passe oublié."
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "Set_FR_Prompt",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "Voice_Reporting",
+        "Errors": [
+          {
+            "NextAction": "Voice_Reporting",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "UserLang": "en-US",
+          "MainMenuPrompt": "How can we help you today? Ask any question about Nishat, or say talk to an agent, sales inquiry, or password reset."
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "Set_EN_Prompt",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "Voice_Reporting",
+        "Errors": [
+          {
+            "NextAction": "Voice_Reporting",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "VoiceBehavior": {
+          "VoiceRecordingBehavior": {
+            "RecordedParticipants": [
+              "Agent",
+              "Customer"
+            ],
+            "IVRRecordingBehavior": "Disabled"
+          },
+          "VoiceAnalyticsBehavior": {
+            "Enabled": "True",
+            "AnalyticsLanguage": "en-US",
+            "AnalyticsModes": [
+              "RealTime"
+            ],
+            "ConversationalAnalyticsRedactionConfiguration": {
+              "Enabled": "True",
+              "RedactionMaskMode": "EntityType",
+              "RedactionResults": "RedactedAndOriginal"
+            },
+            "SentimentConfiguration": {
+              "Enabled": "True"
+            },
+            "SummaryConfiguration": {
+              "SummaryModes": [
+                "PostContact"
+              ]
+            }
+          }
+        }
+      },
+      "Identifier": "Voice_Reporting",
+      "Type": "UpdateContactRecordingAndAnalyticsBehavior",
+      "Transitions": {
+        "NextAction": "SurveyFlow",
+        "Errors": [
+          {
+            "NextAction": "SurveyFlow",
+            "ErrorType": "NoMatchingError"
+          },
+          {
+            "NextAction": "SurveyFlow",
+            "ErrorType": "ChannelMismatch"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "EventHooks": {
+          "CustomerRemaining": "arn:aws:connect:ap-southeast-1:<AWS_ACCOUNT_ID>:instance/<INSTANCE_ID>/contact-flow/8f6d5394-c75d-49cf-9702-a1050bae9f83"
+        }
+      },
+      "Identifier": "SurveyFlow",
+      "Type": "UpdateContactEventHooks",
+      "Transitions": {
+        "NextAction": "a816f30c-6a2b-48ae-b521-b63fa77ca80a",
+        "Errors": [
+          {
+            "NextAction": "a816f30c-6a2b-48ae-b521-b63fa77ca80a",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "StoreInput": "False",
+        "InputTimeLimitSeconds": "5",
+        "Text": "Welcome to Humsafar Travels. Press 1 for English. Pour le français, appuyez sur le 2. For Arabic, press 3."
+      },
+      "Identifier": "Lang Selection",
+      "Type": "GetParticipantInput",
+      "Transitions": {
+        "NextAction": "English_US",
+        "Conditions": [
+          {
+            "NextAction": "English_US",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "1"
+              ]
+            }
+          },
+          {
+            "NextAction": "fr_FR",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "2"
+              ]
+            }
+          },
+          {
+            "NextAction": "ar_AE",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "3"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "English_US",
+            "ErrorType": "InputTimeLimitExceeded"
+          },
+          {
+            "NextAction": "English_US",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "English_US",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "EnableDTMFBuffer": "True"
+      },
+      "Identifier": "Enable Buffering",
+      "Type": "GetParticipantInput",
+      "Transitions": {
+        "NextAction": "Lang Selection",
+        "Errors": [
+          {
+            "NextAction": "Lang Selection",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    }
+  ],
+  "Settings": {
+    "InputParameters": [],
+    "OutputParameters": [],
+    "Transitions": [
+      {
+        "DisplayName": "Success",
+        "ReferenceName": "Success",
+        "Description": ""
+      },
+      {
+        "DisplayName": "Error",
+        "ReferenceName": "Error",
+        "Description": ""
+      }
+    ]
+  }
+}

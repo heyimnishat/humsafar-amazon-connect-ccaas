@@ -1,0 +1,428 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "e5983497-97d1-4e72-ab0f-21e897c3488f",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": -113.6,
+      "y": -1.6
+    },
+    "ActionMetadata": {
+      "OOH_Prompt": {
+        "position": {
+          "x": 823.2,
+          "y": 263.2
+        },
+        "isFriendlyName": true
+      },
+      "78c43655-759f-4a9d-b24a-6156daf1e5fb": {
+        "position": {
+          "x": 1228.8,
+          "y": 89.6
+        }
+      },
+      "LexRouter_SubFlow": {
+        "position": {
+          "x": 836.8,
+          "y": 26.4
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "ContactFlowId": {
+            "displayName": "Humsafar_LexRouter_SubFlow"
+          }
+        },
+        "ContactFlow": {
+          "text": "Humsafar_LexRouter_SubFlow"
+        }
+      },
+      "e5983497-97d1-4e72-ab0f-21e897c3488f": {
+        "position": {
+          "x": -36.8,
+          "y": 108
+        }
+      },
+      "Humsafar_Mod_ChatInit": {
+        "position": {
+          "x": 257.6,
+          "y": 27.2
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "FlowModuleId": {
+            "displayName": "Humsafar_Mod_ChatInit",
+            "Alias": {
+              "displayName": "$LATEST"
+            }
+          }
+        },
+        "contactFlowModuleName": "Humsafar_Mod_ChatInit"
+      },
+      "Error Prompt": {
+        "position": {
+          "x": 1066.4,
+          "y": 240
+        },
+        "isFriendlyName": true
+      },
+      "Check_Channel": {
+        "position": {
+          "x": -25.6,
+          "y": 332
+        },
+        "isFriendlyName": true,
+        "conditions": [],
+        "conditionMetadata": [
+          {
+            "id": "4e639108-02b0-48b9-8e9d-c19253476301",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "CHAT"
+          },
+          {
+            "id": "914e2c93-f9a4-4578-b765-0a63349d00fa",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "VOICE"
+          }
+        ]
+      },
+      "Mod_VoiceLangInit": {
+        "position": {
+          "x": 267.2,
+          "y": 302.4
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "FlowModuleId": {
+            "displayName": "Humsafar_Mod_VoiceLangInit",
+            "Alias": {
+              "displayName": "$LATEST"
+            }
+          }
+        },
+        "contactFlowModuleName": "Humsafar_Mod_VoiceLangInit"
+      },
+      "VIP SubFlow": {
+        "position": {
+          "x": 931.2,
+          "y": 506.4
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "ContactFlowId": {
+            "displayName": "Humsafar_VIP_Routing_SubFlow"
+          }
+        },
+        "ContactFlow": {
+          "text": "Humsafar_VIP_Routing_SubFlow"
+        }
+      },
+      "Check_OOO": {
+        "position": {
+          "x": 546.4,
+          "y": 16.8
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "HoursOfOperationId": {
+            "displayName": "BCS_HOO"
+          }
+        },
+        "Hours": {
+          "id": "arn:aws:connect:ap-southeast-1:<AWS_ACCOUNT_ID>:instance/<INSTANCE_ID>/operating-hours/8481c1ec-8a6c-4175-90c4-2bdc1f4cf71a",
+          "text": "BCS_HOO"
+        }
+      },
+      "Mod_VIPCheck": {
+        "position": {
+          "x": 541.6,
+          "y": 286.4
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "FlowModuleId": {
+            "displayName": "Humsafar_Mod_VIPCheck",
+            "Alias": {
+              "displayName": "$LATEST"
+            }
+          }
+        },
+        "contactFlowModuleName": "Humsafar_Mod_VIPCheck"
+      },
+      "Check_VIP": {
+        "position": {
+          "x": 608,
+          "y": 504.8
+        },
+        "isFriendlyName": true,
+        "conditions": [],
+        "conditionMetadata": [
+          {
+            "id": "7daa4b55-8c26-4c89-ade5-4926f42499d1",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "true"
+          }
+        ]
+      }
+    },
+    "Annotations": [],
+    "name": "Humsafar_MainFlow_v2",
+    "description": "Current Working Lab",
+    "type": "contactFlow",
+    "status": "PUBLISHED",
+    "hash": {}
+  },
+  "Actions": [
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Thank you for calling Humsafar Travels. Our team is currently outside business hours. Please call back during operating hours."
+      },
+      "Identifier": "OOH_Prompt",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "78c43655-759f-4a9d-b24a-6156daf1e5fb",
+        "Errors": [
+          {
+            "NextAction": "Error Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "78c43655-759f-4a9d-b24a-6156daf1e5fb",
+      "Type": "DisconnectParticipant",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {
+        "ContactFlowId": "arn:aws:connect:ap-southeast-1:<AWS_ACCOUNT_ID>:instance/<INSTANCE_ID>/contact-flow/f13749aa-4316-4963-ab15-cdc993dc8353"
+      },
+      "Identifier": "LexRouter_SubFlow",
+      "Type": "TransferToFlow",
+      "Transitions": {
+        "NextAction": "Error Prompt",
+        "Errors": [
+          {
+            "NextAction": "Error Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "FlowLoggingBehavior": "Enabled"
+      },
+      "Identifier": "e5983497-97d1-4e72-ab0f-21e897c3488f",
+      "Type": "UpdateFlowLoggingBehavior",
+      "Transitions": {
+        "NextAction": "Check_Channel"
+      }
+    },
+    {
+      "Parameters": {
+        "FlowModuleId": "7a424e4e-573b-44a9-b590-6fab9c37a372:$LATEST"
+      },
+      "Identifier": "Humsafar_Mod_ChatInit",
+      "Type": "InvokeFlowModule",
+      "Transitions": {
+        "NextAction": "Check_OOO",
+        "Errors": [
+          {
+            "NextAction": "Check_OOO",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "Error Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "We're sorry, we're having trouble completing your request right now. Please try again later."
+      },
+      "Identifier": "Error Prompt",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "78c43655-759f-4a9d-b24a-6156daf1e5fb",
+        "Errors": [
+          {
+            "NextAction": "78c43655-759f-4a9d-b24a-6156daf1e5fb",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.Channel"
+      },
+      "Identifier": "Check_Channel",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "Error Prompt",
+        "Conditions": [
+          {
+            "NextAction": "Humsafar_Mod_ChatInit",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "CHAT"
+              ]
+            }
+          },
+          {
+            "NextAction": "Mod_VoiceLangInit",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "VOICE"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "Error Prompt",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "FlowModuleId": "84a5b2b3-ff3e-40df-b2e2-4557471225df:$LATEST"
+      },
+      "Identifier": "Mod_VoiceLangInit",
+      "Type": "InvokeFlowModule",
+      "Transitions": {
+        "NextAction": "Mod_VIPCheck",
+        "Errors": [
+          {
+            "NextAction": "Mod_VIPCheck",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "Error Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ContactFlowId": "arn:aws:connect:ap-southeast-1:<AWS_ACCOUNT_ID>:instance/<INSTANCE_ID>/contact-flow/f0127118-a711-42ea-9f45-a95aee2367a8"
+      },
+      "Identifier": "VIP SubFlow",
+      "Type": "TransferToFlow",
+      "Transitions": {
+        "NextAction": "Error Prompt",
+        "Errors": [
+          {
+            "NextAction": "Error Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "HoursOfOperationId": "arn:aws:connect:ap-southeast-1:<AWS_ACCOUNT_ID>:instance/<INSTANCE_ID>/operating-hours/8481c1ec-8a6c-4175-90c4-2bdc1f4cf71a"
+      },
+      "Identifier": "Check_OOO",
+      "Type": "CheckHoursOfOperation",
+      "Transitions": {
+        "NextAction": "Error Prompt",
+        "Conditions": [
+          {
+            "NextAction": "LexRouter_SubFlow",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "True"
+              ]
+            }
+          },
+          {
+            "NextAction": "OOH_Prompt",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "False"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "Error Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "FlowModuleId": "996bfe40-a413-43c4-9cfc-b22ac80f5b0c:$LATEST"
+      },
+      "Identifier": "Mod_VIPCheck",
+      "Type": "InvokeFlowModule",
+      "Transitions": {
+        "NextAction": "Check_VIP",
+        "Errors": [
+          {
+            "NextAction": "Check_VIP",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "Check_OOO",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.Attributes.is_vip"
+      },
+      "Identifier": "Check_VIP",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "Check_OOO",
+        "Conditions": [
+          {
+            "NextAction": "VIP SubFlow",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "true"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "Check_OOO",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    }
+  ]
+}

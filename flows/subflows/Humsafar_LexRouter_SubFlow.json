@@ -1,0 +1,711 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "retry_count",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 40,
+      "y": 40
+    },
+    "ActionMetadata": {
+      "2cc8552e-040b-4ae7-afd7-8cff540e8065": {
+        "position": {
+          "x": 1143.2,
+          "y": 680
+        }
+      },
+      "MaxAttempts_Prompt": {
+        "position": {
+          "x": 972,
+          "y": 231.2
+        },
+        "isFriendlyName": true
+      },
+      "retry_count": {
+        "position": {
+          "x": 148,
+          "y": 341.6
+        },
+        "isFriendlyName": true
+      },
+      "AgentPrompt": {
+        "position": {
+          "x": 1307.2,
+          "y": 480
+        },
+        "isFriendlyName": true
+      },
+      "PWDResetSubFlow": {
+        "position": {
+          "x": 168,
+          "y": 93.6
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "ContactFlowId": {
+            "displayName": "Humsafar_SubMenu_PWDReset"
+          }
+        },
+        "ContactFlow": {
+          "text": "Humsafar_SubMenu_PWDReset"
+        }
+      },
+      "Retry_Prompt": {
+        "position": {
+          "x": 1044,
+          "y": 422.4
+        },
+        "isFriendlyName": true
+      },
+      "Check_Arabic_Lang": {
+        "position": {
+          "x": 352,
+          "y": 544
+        },
+        "isFriendlyName": true,
+        "conditions": [],
+        "conditionMetadata": [
+          {
+            "id": "634fad62-48ad-458d-b2a3-3c1f4bce0984",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "ar-AE"
+          }
+        ]
+      },
+      "SalesEnq_Q": {
+        "position": {
+          "x": 929.6,
+          "y": 16.8
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "QueueId": {
+            "displayName": "Sales Inquiry"
+          }
+        },
+        "queue": {
+          "text": "Sales Inquiry"
+        }
+      },
+      "Arabic_DTMF_Menu": {
+        "position": {
+          "x": 712,
+          "y": 492.8
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "Text": {
+            "useDynamic": true
+          }
+        },
+        "useDynamic": true,
+        "conditionMetadata": [
+          {
+            "id": "8b48425e-83ff-40f0-a09e-6ff4bf487bae",
+            "value": "1"
+          },
+          {
+            "id": "1a340c4d-263a-44d0-90a4-e59a2f998df1",
+            "value": "2"
+          },
+          {
+            "id": "f8923cb6-a369-42c5-af2f-5b20af2a014f",
+            "value": "3"
+          }
+        ]
+      },
+      "ChannelChecks": {
+        "position": {
+          "x": 1185.6,
+          "y": 8
+        },
+        "isFriendlyName": true,
+        "conditions": [],
+        "conditionMetadata": [
+          {
+            "id": "0e27e3a0-a500-4716-8202-c78089c29d9a",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "CHAT"
+          },
+          {
+            "id": "e33a5362-73f7-4f8e-9e93-bcec051c5025",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "VOICE"
+          }
+        ]
+      },
+      "Get User Inputs": {
+        "position": {
+          "x": 422.4,
+          "y": 44
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "Text": {
+            "useDynamic": true
+          },
+          "LexV2Bot": {
+            "AliasArn": {
+              "displayName": "HumsafarAlias",
+              "useLexBotDropdown": true,
+              "lexV2BotName": "HumsafarTravelsBot"
+            }
+          },
+          "LexTimeoutSeconds": {
+            "Text": {
+              "unit": 60
+            }
+          }
+        },
+        "useLexBotDropdown": true,
+        "lexV2BotName": "HumsafarTravelsBot",
+        "lexV2BotAliasName": "HumsafarAlias",
+        "useDynamic": true,
+        "conditionMetadata": [
+          {
+            "id": "a3b52043-99cf-4832-bef2-bebae6fa9de0",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "TalkToAgent"
+          },
+          {
+            "id": "3b5b1ed5-1d08-4c92-9a33-b5284e9c2a0c",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "SalesInquiry"
+          },
+          {
+            "id": "2415297c-11c6-4fdd-a3b0-d3c7b674d47b",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "PasswordReset"
+          },
+          {
+            "id": "81854faa-12db-418b-bb24-27304505cb68",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "ResumeKBIntent"
+          }
+        ]
+      },
+      "talk2agent": {
+        "position": {
+          "x": 690.4,
+          "y": 8.8
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "QueueId": {
+            "displayName": "Talk2Agent"
+          }
+        },
+        "queue": {
+          "text": "Talk2Agent"
+        }
+      },
+      "CustomerQ_Flow": {
+        "position": {
+          "x": 1316.8,
+          "y": 276.8
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "EventHooks": {
+            "CustomerQueue": {
+              "displayName": "Humsafar_CustomerQueueFlow"
+            }
+          }
+        },
+        "contactFlow": {
+          "text": "Humsafar_CustomerQueueFlow",
+          "id": "arn:aws:connect:ap-southeast-1:AWS_ACCOUNT_ID:instance/CONNECT_INSTANCE_ID/contact-flow/bc3dac2b-75f5-41bb-9b96-b812fd6d4bf6"
+        },
+        "customerOrAgent": true
+      },
+      "ChatConnectingPrompt": {
+        "position": {
+          "x": 1393.6,
+          "y": 10.4
+        },
+        "isFriendlyName": true
+      },
+      "Error Prompts": {
+        "position": {
+          "x": 1580,
+          "y": 449.6
+        },
+        "isFriendlyName": true
+      },
+      "1a05a795-619d-49c2-98f2-4df06cbde44b": {
+        "position": {
+          "x": 1889.6,
+          "y": 273.6
+        }
+      },
+      "Chat_TQ": {
+        "position": {
+          "x": 1628,
+          "y": -17.6
+        },
+        "isFriendlyName": true
+      },
+      "2b0c7adc-6760-4420-9cf5-0c8675c66717": {
+        "position": {
+          "x": 1872.8,
+          "y": -9.6
+        }
+      }
+    },
+    "Annotations": [],
+    "name": "Humsafar_LexRouter_SubFlow",
+    "description": "Current Working Lab",
+    "type": "contactFlow",
+    "status": "PUBLISHED",
+    "hash": {}
+  },
+  "Actions": [
+    {
+      "Parameters": {},
+      "Identifier": "2cc8552e-040b-4ae7-afd7-8cff540e8065",
+      "Type": "DisconnectParticipant",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "We didn't receive a valid selection. Please call back when you're ready. Goodbye."
+      },
+      "Identifier": "MaxAttempts_Prompt",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "2cc8552e-040b-4ae7-afd7-8cff540e8065",
+        "Errors": [
+          {
+            "NextAction": "2cc8552e-040b-4ae7-afd7-8cff540e8065",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "LoopCount": "2"
+      },
+      "Identifier": "retry_count",
+      "Type": "Loop",
+      "Transitions": {
+        "NextAction": "MaxAttempts_Prompt",
+        "Conditions": [
+          {
+            "NextAction": "Check_Arabic_Lang",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "ContinueLooping"
+              ]
+            }
+          },
+          {
+            "NextAction": "MaxAttempts_Prompt",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "DoneLooping"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "Error Prompts",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Feel free to ask another question, or say talk to an agent."
+      },
+      "Identifier": "AgentPrompt",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "Get User Inputs",
+        "Errors": [
+          {
+            "NextAction": "Error Prompts",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ContactFlowId": "arn:aws:connect:ap-southeast-1:AWS_ACCOUNT_ID:instance/CONNECT_INSTANCE_ID/contact-flow/a33a001a-450b-4c44-bb60-90c1f6e6b6c4"
+      },
+      "Identifier": "PWDResetSubFlow",
+      "Type": "TransferToFlow",
+      "Transitions": {
+        "NextAction": "Error Prompts",
+        "Errors": [
+          {
+            "NextAction": "Error Prompts",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Sorry, I didn't catch that. Please try again."
+      },
+      "Identifier": "Retry_Prompt",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "retry_count",
+        "Errors": [
+          {
+            "NextAction": "Error Prompts",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.Attributes.UserLang"
+      },
+      "Identifier": "Check_Arabic_Lang",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "Get User Inputs",
+        "Conditions": [
+          {
+            "NextAction": "Arabic_DTMF_Menu",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "ar-AE"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "Get User Inputs",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "QueueId": "arn:aws:connect:ap-southeast-1:AWS_ACCOUNT_ID:instance/CONNECT_INSTANCE_ID/queue/f4ff0f16-e38f-47c4-a040-6584c1186a74"
+      },
+      "Identifier": "SalesEnq_Q",
+      "Type": "UpdateContactTargetQueue",
+      "Transitions": {
+        "NextAction": "ChannelChecks",
+        "Errors": [
+          {
+            "NextAction": "Error Prompts",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "StoreInput": "False",
+        "InputTimeLimitSeconds": "5",
+        "Text": "$.Attributes.MainMenuPrompt"
+      },
+      "Identifier": "Arabic_DTMF_Menu",
+      "Type": "GetParticipantInput",
+      "Transitions": {
+        "NextAction": "Retry_Prompt",
+        "Conditions": [
+          {
+            "NextAction": "talk2agent",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "1"
+              ]
+            }
+          },
+          {
+            "NextAction": "SalesEnq_Q",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "2"
+              ]
+            }
+          },
+          {
+            "NextAction": "PWDResetSubFlow",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "3"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "Retry_Prompt",
+            "ErrorType": "InputTimeLimitExceeded"
+          },
+          {
+            "NextAction": "Retry_Prompt",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "Error Prompts",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.Channel"
+      },
+      "Identifier": "ChannelChecks",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "CustomerQ_Flow",
+        "Conditions": [
+          {
+            "NextAction": "ChatConnectingPrompt",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "CHAT"
+              ]
+            }
+          },
+          {
+            "NextAction": "CustomerQ_Flow",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "VOICE"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "CustomerQ_Flow",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Text": "$.Attributes.MainMenuPrompt",
+        "LexV2Bot": {
+          "AliasArn": "arn:aws:lex:ap-southeast-1:AWS_ACCOUNT_ID:bot-alias/W3ZIXSKCWC/PAY4RFDDIB"
+        },
+        "LexTimeoutSeconds": {
+          "Text": "180"
+        }
+      },
+      "Identifier": "Get User Inputs",
+      "Type": "ConnectParticipantWithLexBot",
+      "Transitions": {
+        "NextAction": "talk2agent",
+        "Conditions": [
+          {
+            "NextAction": "talk2agent",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "TalkToAgent"
+              ]
+            }
+          },
+          {
+            "NextAction": "SalesEnq_Q",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "SalesInquiry"
+              ]
+            }
+          },
+          {
+            "NextAction": "PWDResetSubFlow",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "PasswordReset"
+              ]
+            }
+          },
+          {
+            "NextAction": "AgentPrompt",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "ResumeKBIntent"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "Retry_Prompt",
+            "ErrorType": "InputTimeLimitExceeded"
+          },
+          {
+            "NextAction": "Retry_Prompt",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "talk2agent",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "QueueId": "arn:aws:connect:ap-southeast-1:AWS_ACCOUNT_ID:instance/CONNECT_INSTANCE_ID/queue/5316fd2c-ceb2-40c5-aeb2-4fdf0919ff8f"
+      },
+      "Identifier": "talk2agent",
+      "Type": "UpdateContactTargetQueue",
+      "Transitions": {
+        "NextAction": "ChannelChecks",
+        "Errors": [
+          {
+            "NextAction": "Error Prompts",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "EventHooks": {
+          "CustomerQueue": "arn:aws:connect:ap-southeast-1:AWS_ACCOUNT_ID:instance/CONNECT_INSTANCE_ID/contact-flow/bc3dac2b-75f5-41bb-9b96-b812fd6d4bf6"
+        }
+      },
+      "Identifier": "CustomerQ_Flow",
+      "Type": "UpdateContactEventHooks",
+      "Transitions": {
+        "NextAction": "Chat_TQ",
+        "Errors": [
+          {
+            "NextAction": "Error Prompts",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Connecting you to an agent now, please hold."
+      },
+      "Identifier": "ChatConnectingPrompt",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "Chat_TQ",
+        "Errors": [
+          {
+            "NextAction": "Error Prompts",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "We're sorry, we're having trouble completing your request right now. Please try again later."
+      },
+      "Identifier": "Error Prompts",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "1a05a795-619d-49c2-98f2-4df06cbde44b",
+        "Errors": [
+          {
+            "NextAction": "1a05a795-619d-49c2-98f2-4df06cbde44b",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "1a05a795-619d-49c2-98f2-4df06cbde44b",
+      "Type": "DisconnectParticipant",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {},
+      "Identifier": "Chat_TQ",
+      "Type": "TransferContactToQueue",
+      "Transitions": {
+        "NextAction": "Error Prompts",
+        "Errors": [
+          {
+            "NextAction": "2b0c7adc-6760-4420-9cf5-0c8675c66717",
+            "ErrorType": "QueueAtCapacity"
+          },
+          {
+            "NextAction": "Error Prompts",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "All agents are busy, please message us later."
+      },
+      "Identifier": "2b0c7adc-6760-4420-9cf5-0c8675c66717",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "1a05a795-619d-49c2-98f2-4df06cbde44b",
+        "Errors": [
+          {
+            "NextAction": "1a05a795-619d-49c2-98f2-4df06cbde44b",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    }
+  ]
+}

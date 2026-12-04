@@ -1,0 +1,394 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "VIP Announcement",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 40,
+      "y": 40
+    },
+    "ActionMetadata": {
+      "Offer_Callback_Menu": {
+        "position": {
+          "x": 768,
+          "y": -34.4
+        },
+        "isFriendlyName": true,
+        "conditionMetadata": [
+          {
+            "id": "a8c5fc94-b65f-41cd-9919-8cf63c763d7c",
+            "value": "1"
+          },
+          {
+            "id": "4b9bcc0b-5854-4d12-8cea-062c1a06482c",
+            "value": "2"
+          }
+        ]
+      },
+      "VIP Announcement": {
+        "position": {
+          "x": 188.8,
+          "y": -16.8
+        },
+        "isFriendlyName": true
+      },
+      "VIP_Gold_Q": {
+        "position": {
+          "x": 196.8,
+          "y": 283.2
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "QueueId": {
+            "displayName": "VIP_Gold_Queue"
+          }
+        },
+        "queue": {
+          "text": "VIP_Gold_Queue"
+        }
+      },
+      "Check_VIP_WaitTime": {
+        "position": {
+          "x": 799.2,
+          "y": 305.6
+        },
+        "isFriendlyName": true,
+        "conditions": [
+          {
+            "Condition": {
+              "Operands": [
+                {
+                  "unit": 1000
+                }
+              ]
+            }
+          }
+        ],
+        "conditionMetadata": [
+          {
+            "attribute": {
+              "name": "Time in Queue",
+              "value": "Time in Queue",
+              "internalValue": "CheckQueueTime"
+            },
+            "operator": {
+              "name": "Is greater than",
+              "value": "GreaterThan",
+              "shortDisplay": ">"
+            },
+            "value": "30",
+            "time": "sec."
+          }
+        ]
+      },
+      "CB Sub Flow": {
+        "position": {
+          "x": 1088,
+          "y": -19.2
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "ContactFlowId": {
+            "displayName": "Humsafar_Callback_SubFlow"
+          }
+        },
+        "ContactFlow": {
+          "text": "Humsafar_Callback_SubFlow"
+        }
+      },
+      "Check_VIP_Staffing": {
+        "position": {
+          "x": 519.2,
+          "y": 241.6
+        },
+        "isFriendlyName": true
+      },
+      "CustomerQ_Flow": {
+        "position": {
+          "x": 1104.8,
+          "y": 357.6
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "EventHooks": {
+            "CustomerQueue": {
+              "displayName": "Humsafar_CustomerQueueFlow"
+            }
+          }
+        },
+        "contactFlow": {
+          "text": "Humsafar_CustomerQueueFlow",
+          "id": "arn:aws:connect:ap-southeast-1:AWS_ACCOUNT_ID:instance/CONNECT_INSTANCE_ID/contact-flow/bc3dac2b-75f5-41bb-9b96-b812fd6d4bf6"
+        },
+        "customerOrAgent": true
+      },
+      "VIP_Offline_Prompt": {
+        "position": {
+          "x": 1387.2,
+          "y": 26.4
+        },
+        "isFriendlyName": true
+      },
+      "VIP_Q": {
+        "position": {
+          "x": 1404.8,
+          "y": 231.2
+        },
+        "isFriendlyName": true
+      },
+      "Error_Prompt": {
+        "position": {
+          "x": 1415.2,
+          "y": 521.6
+        },
+        "isFriendlyName": true
+      },
+      "f3e594d7-19ab-4f09-be54-294e3302f75f": {
+        "position": {
+          "x": 1706.4,
+          "y": 225.6
+        }
+      }
+    },
+    "Annotations": [],
+    "name": "Humsafar_VIP_Routing_SubFlow",
+    "description": "Current Working Lab",
+    "type": "contactFlow",
+    "status": "PUBLISHED",
+    "hash": {}
+  },
+  "Actions": [
+    {
+      "Parameters": {
+        "StoreInput": "False",
+        "InputTimeLimitSeconds": "5",
+        "Text": "Our current wait time is longer than expected. Press 1 to request a callback without losing your place in line, or press 2 to continue holding."
+      },
+      "Identifier": "Offer_Callback_Menu",
+      "Type": "GetParticipantInput",
+      "Transitions": {
+        "NextAction": "CustomerQ_Flow",
+        "Conditions": [
+          {
+            "NextAction": "CB Sub Flow",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "1"
+              ]
+            }
+          },
+          {
+            "NextAction": "CustomerQ_Flow",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "2"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "CustomerQ_Flow",
+            "ErrorType": "InputTimeLimitExceeded"
+          },
+          {
+            "NextAction": "CustomerQ_Flow",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "CustomerQ_Flow",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Thank you for verifying your VIP PIN. Connecting you to our VIP Gold support team."
+      },
+      "Identifier": "VIP Announcement",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "VIP_Gold_Q",
+        "Errors": [
+          {
+            "NextAction": "Error_Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "QueueId": "arn:aws:connect:ap-southeast-1:AWS_ACCOUNT_ID:instance/CONNECT_INSTANCE_ID/queue/2db43f33-5556-40c9-860d-cc1c4bb5f205"
+      },
+      "Identifier": "VIP_Gold_Q",
+      "Type": "UpdateContactTargetQueue",
+      "Transitions": {
+        "NextAction": "Check_VIP_Staffing",
+        "Errors": [
+          {
+            "NextAction": "Error_Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "MetricType": "OldestContactInQueueAgeSeconds"
+      },
+      "Identifier": "Check_VIP_WaitTime",
+      "Type": "CheckMetricData",
+      "Transitions": {
+        "NextAction": "Error_Prompt",
+        "Conditions": [
+          {
+            "NextAction": "Offer_Callback_Menu",
+            "Condition": {
+              "Operator": "NumberGreaterThan",
+              "Operands": [
+                "30000"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "CustomerQ_Flow",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "Error_Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ContactFlowId": "arn:aws:connect:ap-southeast-1:AWS_ACCOUNT_ID:instance/CONNECT_INSTANCE_ID/contact-flow/4b72275d-0f81-4db8-a24f-e0aef8f8db9e"
+      },
+      "Identifier": "CB Sub Flow",
+      "Type": "TransferToFlow",
+      "Transitions": {
+        "NextAction": "Error_Prompt",
+        "Errors": [
+          {
+            "NextAction": "Error_Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "MetricType": "NumberOfAgentsStaffed"
+      },
+      "Identifier": "Check_VIP_Staffing",
+      "Type": "CheckMetricData",
+      "Transitions": {
+        "NextAction": "Error_Prompt",
+        "Conditions": [
+          {
+            "NextAction": "Check_VIP_WaitTime",
+            "Condition": {
+              "Operator": "NumberGreaterThan",
+              "Operands": [
+                "0"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "VIP_Offline_Prompt",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "Error_Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "EventHooks": {
+          "CustomerQueue": "arn:aws:connect:ap-southeast-1:AWS_ACCOUNT_ID:instance/CONNECT_INSTANCE_ID/contact-flow/bc3dac2b-75f5-41bb-9b96-b812fd6d4bf6"
+        }
+      },
+      "Identifier": "CustomerQ_Flow",
+      "Type": "UpdateContactEventHooks",
+      "Transitions": {
+        "NextAction": "VIP_Q",
+        "Errors": [
+          {
+            "NextAction": "Error_Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "All of our VIP specialists are currently offline. Please call back during staffed hours."
+      },
+      "Identifier": "VIP_Offline_Prompt",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "f3e594d7-19ab-4f09-be54-294e3302f75f",
+        "Errors": [
+          {
+            "NextAction": "f3e594d7-19ab-4f09-be54-294e3302f75f",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "VIP_Q",
+      "Type": "TransferContactToQueue",
+      "Transitions": {
+        "NextAction": "Error_Prompt",
+        "Errors": [
+          {
+            "NextAction": "f3e594d7-19ab-4f09-be54-294e3302f75f",
+            "ErrorType": "QueueAtCapacity"
+          },
+          {
+            "NextAction": "Error_Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "We're sorry, we're having trouble completing your request right now. Please try again later."
+      },
+      "Identifier": "Error_Prompt",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "f3e594d7-19ab-4f09-be54-294e3302f75f",
+        "Errors": [
+          {
+            "NextAction": "f3e594d7-19ab-4f09-be54-294e3302f75f",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "f3e594d7-19ab-4f09-be54-294e3302f75f",
+      "Type": "DisconnectParticipant",
+      "Transitions": {}
+    }
+  ]
+}

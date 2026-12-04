@@ -1,0 +1,211 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "0d68fcc1-653b-4fdc-b8c8-49cffc04bdbf",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 40,
+      "y": 40
+    },
+    "ActionMetadata": {
+      "e4602a7a-c014-4389-ad6e-a569cc5f362e": {
+        "position": {
+          "x": 1480.8,
+          "y": 45.6
+        }
+      },
+      "0d68fcc1-653b-4fdc-b8c8-49cffc04bdbf": {
+        "position": {
+          "x": 82.4,
+          "y": 189.6
+        }
+      },
+      "CB Schedule Msg": {
+        "position": {
+          "x": 896.8,
+          "y": 429.6
+        },
+        "isFriendlyName": true
+      },
+      "Transfer 2 CB": {
+        "position": {
+          "x": 1046.4,
+          "y": -11.2
+        },
+        "isFriendlyName": true
+      },
+      "Get_Callback_Number": {
+        "position": {
+          "x": 339.2,
+          "y": -15.2
+        },
+        "isFriendlyName": true,
+        "conditionMetadata": [],
+        "countryCodePrefix": "+1"
+      },
+      "Error Prompt": {
+        "position": {
+          "x": 1330.4,
+          "y": 269.6
+        },
+        "isFriendlyName": true
+      },
+      "Set CB Number": {
+        "position": {
+          "x": 642.4,
+          "y": -45.6
+        },
+        "isFriendlyName": true
+      },
+      "64ad8537-5b90-43d1-bde4-efb226d0bc87": {
+        "position": {
+          "x": 513.6,
+          "y": 376.8
+        }
+      }
+    },
+    "Annotations": [],
+    "name": "Humsafar_Callback_SubFlow",
+    "description": "Current Working Lab",
+    "type": "contactFlow",
+    "status": "PUBLISHED",
+    "hash": {}
+  },
+  "Actions": [
+    {
+      "Parameters": {},
+      "Identifier": "e4602a7a-c014-4389-ad6e-a569cc5f362e",
+      "Type": "DisconnectParticipant",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {
+        "FlowLoggingBehavior": "Enabled"
+      },
+      "Identifier": "0d68fcc1-653b-4fdc-b8c8-49cffc04bdbf",
+      "Type": "UpdateFlowLoggingBehavior",
+      "Transitions": {
+        "NextAction": "Get_Callback_Number"
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Thank you. Your callback has been scheduled. You may now hang up."
+      },
+      "Identifier": "CB Schedule Msg",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "e4602a7a-c014-4389-ad6e-a569cc5f362e",
+        "Errors": [
+          {
+            "NextAction": "Error Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "RetryDelaySeconds": "300",
+        "InitialCallDelaySeconds": "0",
+        "MaximumConnectionAttempts": "2",
+        "CallbackMode": "AgentFirst"
+      },
+      "Identifier": "Transfer 2 CB",
+      "Type": "CreateCallbackContact",
+      "Transitions": {
+        "NextAction": "CB Schedule Msg",
+        "Errors": [
+          {
+            "NextAction": "Error Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "StoreInput": "True",
+        "InputTimeLimitSeconds": "5",
+        "Text": "Please enter the phone number where you would like us to call you back, followed by the pound key.",
+        "DTMFConfiguration": {
+          "InterdigitTimeLimitSeconds": "5"
+        },
+        "InputValidation": {
+          "PhoneNumberValidation": {
+            "NumberFormat": "E164"
+          }
+        }
+      },
+      "Identifier": "Get_Callback_Number",
+      "Type": "GetParticipantInput",
+      "Transitions": {
+        "NextAction": "Set CB Number",
+        "Errors": [
+          {
+            "NextAction": "Error Prompt",
+            "ErrorType": "NoMatchingError"
+          },
+          {
+            "NextAction": "64ad8537-5b90-43d1-bde4-efb226d0bc87",
+            "ErrorType": "InvalidPhoneNumber"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Something went wrong, Please try again later."
+      },
+      "Identifier": "Error Prompt",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "e4602a7a-c014-4389-ad6e-a569cc5f362e",
+        "Errors": [
+          {
+            "NextAction": "e4602a7a-c014-4389-ad6e-a569cc5f362e",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "CallbackNumber": "$.StoredCustomerInput"
+      },
+      "Identifier": "Set CB Number",
+      "Type": "UpdateContactCallbackNumber",
+      "Transitions": {
+        "NextAction": "Transfer 2 CB",
+        "Errors": [
+          {
+            "NextAction": "64ad8537-5b90-43d1-bde4-efb226d0bc87",
+            "ErrorType": "InvalidCallbackNumber"
+          },
+          {
+            "NextAction": "64ad8537-5b90-43d1-bde4-efb226d0bc87",
+            "ErrorType": "CallbackNumberNotDialable"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "That number is not valid. Please try again."
+      },
+      "Identifier": "64ad8537-5b90-43d1-bde4-efb226d0bc87",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "Get_Callback_Number",
+        "Errors": [
+          {
+            "NextAction": "Error Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    }
+  ]
+}

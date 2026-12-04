@@ -1,0 +1,413 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "Hold Loop",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 40,
+      "y": 40
+    },
+    "ActionMetadata": {
+      "4f80c51e-935f-4732-9a6e-d70f3a540e9b": {
+        "position": {
+          "x": 1911.2,
+          "y": 286.4
+        }
+      },
+      "CB Confirmed": {
+        "position": {
+          "x": 1729.6,
+          "y": -0.8
+        },
+        "isFriendlyName": true
+      },
+      "54a20760-2893-475b-97ab-4e2087f7c263": {
+        "position": {
+          "x": 416.8,
+          "y": 405.6
+        }
+      },
+      "Hold Loop": {
+        "position": {
+          "x": 167.2,
+          "y": 70.4
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "Messages": [
+            null,
+            {
+              "PromptId": {
+                "displayName": "Music_Rock_EverywhereTheSunShines_Inst.wav"
+              }
+            }
+          ],
+          "InterruptFrequencySeconds": {
+            "unit": 1
+          }
+        },
+        "audio": [
+          {
+            "id": "arn:aws:connect:ap-southeast-1:AWS_ACCOUNT_ID:instance/CONNECT_INSTANCE_ID/prompt/02883daa-3f58-4d03-9bf4-af691cb391f8",
+            "text": "Music_Rock_EverywhereTheSunShines_Inst.wav",
+            "type": "Prompt"
+          }
+        ],
+        "timeoutUnit": {
+          "value": "sec"
+        }
+      },
+      "5cf9fa1c-51cd-4e9a-bf7d-947aead46dcd": {
+        "position": {
+          "x": 443.2,
+          "y": -18.4
+        },
+        "conditionMetadata": [
+          {
+            "id": "ab236815-6bb9-4aab-9d74-00ee7a22d1f9",
+            "value": "1"
+          },
+          {
+            "id": "5b8d3c74-f8c1-4f52-b2b7-8760dae65cbb",
+            "value": "2"
+          }
+        ]
+      },
+      "Max-Try-Reached": {
+        "position": {
+          "x": 879.2,
+          "y": 462.4
+        },
+        "isFriendlyName": true
+      },
+      "0d04b9b0-24f1-4e15-bb1d-596d149a0c04": {
+        "position": {
+          "x": 1813.6,
+          "y": 423.2
+        }
+      },
+      "5272dc2b-598c-490c-b1b9-610dd0779bfc": {
+        "position": {
+          "x": 1478.4,
+          "y": -12
+        }
+      },
+      "CB_Retry_Loop": {
+        "position": {
+          "x": 663.2,
+          "y": 285.6
+        },
+        "isFriendlyName": true
+      },
+      "Not dialable": {
+        "position": {
+          "x": 1381.6,
+          "y": 366.4
+        },
+        "isFriendlyName": true
+      },
+      "db76da1e-0437-441d-b948-5d20190b8134": {
+        "position": {
+          "x": 1074.4,
+          "y": 376
+        }
+      },
+      "CB Number": {
+        "position": {
+          "x": 1140,
+          "y": -63.2
+        },
+        "isFriendlyName": true
+      },
+      "Get_Callback_Number": {
+        "position": {
+          "x": 749.6,
+          "y": -76.8
+        },
+        "isFriendlyName": true,
+        "conditionMetadata": [],
+        "countryCodePrefix": "+1"
+      }
+    },
+    "Annotations": [],
+    "name": "Humsafar_CustomerQueueFlow",
+    "description": "Current Working Lab",
+    "type": "customerQueue",
+    "status": "PUBLISHED",
+    "hash": {}
+  },
+  "Actions": [
+    {
+      "Parameters": {},
+      "Identifier": "4f80c51e-935f-4732-9a6e-d70f3a540e9b",
+      "Type": "DisconnectParticipant",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Thank you. Your callback has been scheduled. You may now hang up."
+      },
+      "Identifier": "CB Confirmed",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "4f80c51e-935f-4732-9a6e-d70f3a540e9b",
+        "Errors": [
+          {
+            "NextAction": "4f80c51e-935f-4732-9a6e-d70f3a540e9b",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "54a20760-2893-475b-97ab-4e2087f7c263",
+      "Type": "EndFlowExecution",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {
+        "Messages": [
+          {
+            "SSML": "<speak>Thank you for holding. An agent will be with you shortly. <break time=\"7s\"/></speak>"
+          },
+          {
+            "PromptId": "arn:aws:connect:ap-southeast-1:AWS_ACCOUNT_ID:instance/CONNECT_INSTANCE_ID/prompt/02883daa-3f58-4d03-9bf4-af691cb391f8"
+          }
+        ],
+        "InterruptFrequencySeconds": "30",
+        "ContinueMessagingDuringInterrupt": "false"
+      },
+      "Identifier": "Hold Loop",
+      "Type": "MessageParticipantIteratively",
+      "Transitions": {
+        "NextAction": "54a20760-2893-475b-97ab-4e2087f7c263",
+        "Conditions": [
+          {
+            "NextAction": "5cf9fa1c-51cd-4e9a-bf7d-947aead46dcd",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "MessagesInterrupted"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "54a20760-2893-475b-97ab-4e2087f7c263",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "StoreInput": "False",
+        "InputTimeLimitSeconds": "5",
+        "Text": "All specialists are still assisting other other guests. Please enter your phone number including your country code, followed by the pound key. For example, 1 for the US or 65 for Singapore."
+      },
+      "Identifier": "5cf9fa1c-51cd-4e9a-bf7d-947aead46dcd",
+      "Type": "GetParticipantInput",
+      "Transitions": {
+        "NextAction": "0d04b9b0-24f1-4e15-bb1d-596d149a0c04",
+        "Conditions": [
+          {
+            "NextAction": "CB_Retry_Loop",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "1"
+              ]
+            }
+          },
+          {
+            "NextAction": "0d04b9b0-24f1-4e15-bb1d-596d149a0c04",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "2"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "0d04b9b0-24f1-4e15-bb1d-596d149a0c04",
+            "ErrorType": "InputTimeLimitExceeded"
+          },
+          {
+            "NextAction": "0d04b9b0-24f1-4e15-bb1d-596d149a0c04",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "0d04b9b0-24f1-4e15-bb1d-596d149a0c04",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "We could not verify your callback number after two attempts. Returning you to the queue now."
+      },
+      "Identifier": "Max-Try-Reached",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "0d04b9b0-24f1-4e15-bb1d-596d149a0c04",
+        "Errors": [
+          {
+            "NextAction": "0d04b9b0-24f1-4e15-bb1d-596d149a0c04",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "0d04b9b0-24f1-4e15-bb1d-596d149a0c04",
+      "Type": "EndFlowExecution",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {
+        "RetryDelaySeconds": "300",
+        "InitialCallDelaySeconds": "15",
+        "MaximumConnectionAttempts": "2",
+        "CallbackMode": "AgentFirst"
+      },
+      "Identifier": "5272dc2b-598c-490c-b1b9-610dd0779bfc",
+      "Type": "CreateCallbackContact",
+      "Transitions": {
+        "NextAction": "CB Confirmed",
+        "Errors": [
+          {
+            "NextAction": "0d04b9b0-24f1-4e15-bb1d-596d149a0c04",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "LoopCount": "2"
+      },
+      "Identifier": "CB_Retry_Loop",
+      "Type": "Loop",
+      "Transitions": {
+        "NextAction": "Max-Try-Reached",
+        "Conditions": [
+          {
+            "NextAction": "Get_Callback_Number",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "ContinueLooping"
+              ]
+            }
+          },
+          {
+            "NextAction": "Max-Try-Reached",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "DoneLooping"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "0d04b9b0-24f1-4e15-bb1d-596d149a0c04",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Sorry, we are unable to place callbacks to that country or region."
+      },
+      "Identifier": "Not dialable",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "0d04b9b0-24f1-4e15-bb1d-596d149a0c04",
+        "Errors": [
+          {
+            "NextAction": "0d04b9b0-24f1-4e15-bb1d-596d149a0c04",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "That number is not valid. Please try again."
+      },
+      "Identifier": "db76da1e-0437-441d-b948-5d20190b8134",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "CB_Retry_Loop",
+        "Errors": [
+          {
+            "NextAction": "0d04b9b0-24f1-4e15-bb1d-596d149a0c04",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "CallbackNumber": "$.StoredCustomerInput"
+      },
+      "Identifier": "CB Number",
+      "Type": "UpdateContactCallbackNumber",
+      "Transitions": {
+        "NextAction": "5272dc2b-598c-490c-b1b9-610dd0779bfc",
+        "Errors": [
+          {
+            "NextAction": "db76da1e-0437-441d-b948-5d20190b8134",
+            "ErrorType": "InvalidCallbackNumber"
+          },
+          {
+            "NextAction": "Not dialable",
+            "ErrorType": "CallbackNumberNotDialable"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "StoreInput": "True",
+        "InputTimeLimitSeconds": "5",
+        "Text": "Please enter your phone number including your country code, followed by the pound key. For example, 1 for the US or 65 for Singapore.",
+        "DTMFConfiguration": {
+          "InterdigitTimeLimitSeconds": "10"
+        },
+        "InputValidation": {
+          "PhoneNumberValidation": {
+            "NumberFormat": "E164"
+          }
+        }
+      },
+      "Identifier": "Get_Callback_Number",
+      "Type": "GetParticipantInput",
+      "Transitions": {
+        "NextAction": "CB Number",
+        "Errors": [
+          {
+            "NextAction": "db76da1e-0437-441d-b948-5d20190b8134",
+            "ErrorType": "NoMatchingError"
+          },
+          {
+            "NextAction": "Not dialable",
+            "ErrorType": "InvalidPhoneNumber"
+          }
+        ]
+      }
+    }
+  ]
+}

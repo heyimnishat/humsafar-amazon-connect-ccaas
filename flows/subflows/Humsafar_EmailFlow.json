@@ -1,0 +1,103 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "b2e9bab8-2e3c-418b-a291-307a8de08b94",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 40,
+      "y": 40
+    },
+    "ActionMetadata": {
+      "b2e9bab8-2e3c-418b-a291-307a8de08b94": {
+        "position": {
+          "x": 182.4,
+          "y": 31.2
+        }
+      },
+      "0d8c021d-9645-4c30-b9ab-4f002a38bbe8": {
+        "position": {
+          "x": 976.8,
+          "y": 127.2
+        }
+      },
+      "Talk2Agent": {
+        "position": {
+          "x": 433.6,
+          "y": 64.8
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "QueueId": {
+            "displayName": "Talk2Agent"
+          }
+        },
+        "queue": {
+          "text": "Talk2Agent"
+        }
+      },
+      "44bf1dba-ddc0-4a15-8562-b04255e929e1": {
+        "position": {
+          "x": 674.4,
+          "y": 48
+        }
+      }
+    },
+    "Annotations": [],
+    "name": "Humsafar_EmailFlow",
+    "description": "Current Working Lab",
+    "type": "contactFlow",
+    "status": "PUBLISHED",
+    "hash": {}
+  },
+  "Actions": [
+    {
+      "Parameters": {
+        "FlowLoggingBehavior": "Enabled"
+      },
+      "Identifier": "b2e9bab8-2e3c-418b-a291-307a8de08b94",
+      "Type": "UpdateFlowLoggingBehavior",
+      "Transitions": {
+        "NextAction": "Talk2Agent"
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "0d8c021d-9645-4c30-b9ab-4f002a38bbe8",
+      "Type": "DisconnectParticipant",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {
+        "QueueId": "arn:aws:connect:ap-southeast-1:AWS_ACCOUNT_ID:instance/CONNECT_INSTANCE_ID/queue/5316fd2c-ceb2-40c5-aeb2-4fdf0919ff8f"
+      },
+      "Identifier": "Talk2Agent",
+      "Type": "UpdateContactTargetQueue",
+      "Transitions": {
+        "NextAction": "44bf1dba-ddc0-4a15-8562-b04255e929e1",
+        "Errors": [
+          {
+            "NextAction": "44bf1dba-ddc0-4a15-8562-b04255e929e1",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "44bf1dba-ddc0-4a15-8562-b04255e929e1",
+      "Type": "TransferContactToQueue",
+      "Transitions": {
+        "NextAction": "0d8c021d-9645-4c30-b9ab-4f002a38bbe8",
+        "Errors": [
+          {
+            "NextAction": "0d8c021d-9645-4c30-b9ab-4f002a38bbe8",
+            "ErrorType": "QueueAtCapacity"
+          },
+          {
+            "NextAction": "0d8c021d-9645-4c30-b9ab-4f002a38bbe8",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    }
+  ]
+}

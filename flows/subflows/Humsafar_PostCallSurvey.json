@@ -1,0 +1,323 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "023cf684-6228-4e20-a63f-4ed579b38215",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 40,
+      "y": 40
+    },
+    "ActionMetadata": {
+      "Set Voice": {
+        "position": {
+          "x": 324.8,
+          "y": 40
+        },
+        "isFriendlyName": true,
+        "children": [
+          "Set Voice-uJzakqblz2"
+        ],
+        "parameters": {
+          "TextToSpeechVoice": {
+            "languageCode": "en-US"
+          },
+          "TextToSpeechEngine": {
+            "voiceProvider": "connect:agentic"
+          }
+        },
+        "overrideConsoleVoice": true,
+        "fragments": {
+          "SetContactData": "Set Voice-uJzakqblz2"
+        },
+        "overrideLanguageAttribute": true
+      },
+      "Set Voice-uJzakqblz2": {
+        "position": {
+          "x": 324.8,
+          "y": 40
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "6e7833a2-0c79-4ffe-9dce-be32491ff100": {
+        "position": {
+          "x": 1988.8,
+          "y": 198.4
+        }
+      },
+      "b215e31d-6ec2-447d-b03b-1780901215bf": {
+        "position": {
+          "x": 1404,
+          "y": 43.2
+        },
+        "dynamicParams": []
+      },
+      "1e9b501b-a361-4ec6-af3a-d781dc3e3cb9": {
+        "position": {
+          "x": 1402.4,
+          "y": 344
+        },
+        "dynamicParams": []
+      },
+      "Thanks": {
+        "position": {
+          "x": 1700.8,
+          "y": 209.6
+        },
+        "isFriendlyName": true
+      },
+      "Survey_Q2_FCR": {
+        "position": {
+          "x": 1094.4,
+          "y": 44.8
+        },
+        "isFriendlyName": true,
+        "conditionMetadata": [
+          {
+            "id": "2c23896b-3375-4757-8f8a-14870011f903",
+            "value": "1"
+          },
+          {
+            "id": "9a745cb7-e3ee-4f9c-aed8-763781cd8fcc",
+            "value": "2"
+          }
+        ]
+      },
+      "Save_CSAT": {
+        "position": {
+          "x": 842.4,
+          "y": 44.8
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "Attributes": {
+            "surveyCsatScore": {
+              "useDynamic": true
+            }
+          }
+        },
+        "dynamicParams": [
+          "surveyCsatScore"
+        ]
+      },
+      "023cf684-6228-4e20-a63f-4ed579b38215": {
+        "position": {
+          "x": 88.8,
+          "y": 255.2
+        }
+      },
+      "Survey_Q1_CSAT": {
+        "position": {
+          "x": 571.2,
+          "y": 39.2
+        },
+        "isFriendlyName": true,
+        "conditionMetadata": [],
+        "countryCodePrefix": "+1"
+      }
+    },
+    "Annotations": [],
+    "name": "Humsafar_PostCallSurvey",
+    "description": "Current Working Lab",
+    "type": "contactFlow",
+    "status": "PUBLISHED",
+    "hash": {}
+  },
+  "Actions": [
+    {
+      "Parameters": {
+        "TextToSpeechVoice": "RONALD",
+        "TextToSpeechEngine": "connect:agentic"
+      },
+      "Identifier": "Set Voice",
+      "Type": "UpdateContactTextToSpeechVoice",
+      "Transitions": {
+        "NextAction": "Set Voice-uJzakqblz2",
+        "Errors": [
+          {
+            "NextAction": "Thanks",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "LanguageCode": "en-US"
+      },
+      "Identifier": "Set Voice-uJzakqblz2",
+      "Type": "UpdateContactData",
+      "Transitions": {
+        "NextAction": "Survey_Q1_CSAT",
+        "Errors": [
+          {
+            "NextAction": "Thanks",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "6e7833a2-0c79-4ffe-9dce-be32491ff100",
+      "Type": "DisconnectParticipant",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "surveyIssueResolved": "Yes"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "b215e31d-6ec2-447d-b03b-1780901215bf",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "Thanks",
+        "Errors": [
+          {
+            "NextAction": "Thanks",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "surveyIssueResolved": "No"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "1e9b501b-a361-4ec6-af3a-d781dc3e3cb9",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "Thanks",
+        "Errors": [
+          {
+            "NextAction": "Thanks",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "Thank you for your feedback. Have a great day!"
+      },
+      "Identifier": "Thanks",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "6e7833a2-0c79-4ffe-9dce-be32491ff100",
+        "Errors": [
+          {
+            "NextAction": "6e7833a2-0c79-4ffe-9dce-be32491ff100",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "StoreInput": "False",
+        "InputTimeLimitSeconds": "5",
+        "Text": "Was your issue resolved during this call? Press 1 for Yes, or press 2 for No."
+      },
+      "Identifier": "Survey_Q2_FCR",
+      "Type": "GetParticipantInput",
+      "Transitions": {
+        "NextAction": "Thanks",
+        "Conditions": [
+          {
+            "NextAction": "b215e31d-6ec2-447d-b03b-1780901215bf",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "1"
+              ]
+            }
+          },
+          {
+            "NextAction": "1e9b501b-a361-4ec6-af3a-d781dc3e3cb9",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "2"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "Thanks",
+            "ErrorType": "InputTimeLimitExceeded"
+          },
+          {
+            "NextAction": "Thanks",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "Thanks",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "surveyCsatScore": "$.StoredCustomerInput"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "Save_CSAT",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "Survey_Q2_FCR",
+        "Errors": [
+          {
+            "NextAction": "Thanks",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "FlowLoggingBehavior": "Enabled"
+      },
+      "Identifier": "023cf684-6228-4e20-a63f-4ed579b38215",
+      "Type": "UpdateFlowLoggingBehavior",
+      "Transitions": {
+        "NextAction": "Set Voice"
+      }
+    },
+    {
+      "Parameters": {
+        "StoreInput": "True",
+        "InputTimeLimitSeconds": "5",
+        "Text": "Thank you for contacting Humsafar Travels. On a scale of 1 to 5, where 5 is very satisfied, how satisfied were you with our service today?",
+        "DTMFConfiguration": {
+          "DisableCancelKey": "False",
+          "InterdigitTimeLimitSeconds": "5"
+        },
+        "InputValidation": {
+          "CustomValidation": {
+            "MaximumLength": "1"
+          }
+        }
+      },
+      "Identifier": "Survey_Q1_CSAT",
+      "Type": "GetParticipantInput",
+      "Transitions": {
+        "NextAction": "Save_CSAT",
+        "Errors": [
+          {
+            "NextAction": "Thanks",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    }
+  ]
+}

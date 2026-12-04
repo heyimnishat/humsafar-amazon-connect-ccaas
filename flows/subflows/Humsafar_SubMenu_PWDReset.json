@@ -1,0 +1,408 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "Check_Channel",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 40,
+      "y": 40
+    },
+    "ActionMetadata": {
+      "Confirmation Msg": {
+        "position": {
+          "x": 944,
+          "y": 16.8
+        },
+        "isFriendlyName": true
+      },
+      "PWD Reset SMS": {
+        "position": {
+          "x": 635.2,
+          "y": 9.6
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "LambdaFunctionARN": {
+            "displayName": "HumsafarSendPasswordReset"
+          },
+          "LambdaInvocationAttributes": {
+            "customer_phone": {
+              "useDynamic": true
+            },
+            "webrtc_phone": {
+              "useDynamic": true
+            }
+          }
+        },
+        "dynamicMetadata": {
+          "customer_phone": true,
+          "webrtc_phone": true
+        }
+      },
+      "Error Prompt": {
+        "position": {
+          "x": 1117.6,
+          "y": 361.6
+        },
+        "isFriendlyName": true
+      },
+      "No Match Retry": {
+        "position": {
+          "x": 853.6,
+          "y": 461.6
+        },
+        "isFriendlyName": true,
+        "dynamicParams": []
+      },
+      "ANI Retry": {
+        "position": {
+          "x": 702.4,
+          "y": 212
+        },
+        "isFriendlyName": true,
+        "conditions": [],
+        "conditionMetadata": [
+          {
+            "id": "c0edfc2c-a413-4116-875a-42f2ec233c6d",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "2"
+          }
+        ]
+      },
+      "webrtc_phone": {
+        "position": {
+          "x": 502.4,
+          "y": 468.8
+        },
+        "isFriendlyName": true,
+        "parameters": {
+          "Attributes": {
+            "webrtc_phone": {
+              "useDynamic": true
+            }
+          }
+        },
+        "dynamicParams": [
+          "webrtc_phone"
+        ]
+      },
+      "Ask & Store ANI": {
+        "position": {
+          "x": 413.6,
+          "y": 236.8
+        },
+        "isFriendlyName": true,
+        "conditionMetadata": [],
+        "countryCodePrefix": "+1"
+      },
+      "Checking Users ANI Method": {
+        "position": {
+          "x": 372.8,
+          "y": 20
+        },
+        "isFriendlyName": true,
+        "conditions": [],
+        "conditionMetadata": [
+          {
+            "id": "378761ff-2d8c-49ce-a7b2-b4fb74620366",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "WEBRTC_API"
+          }
+        ]
+      },
+      "656be750-3c47-4d08-a562-ea6fcc574f00": {
+        "position": {
+          "x": 1232,
+          "y": 133.6
+        }
+      },
+      "Check_Channel": {
+        "position": {
+          "x": 72,
+          "y": 171.2
+        },
+        "isFriendlyName": true,
+        "conditions": [],
+        "conditionMetadata": [
+          {
+            "id": "66fcceb3-60da-42d1-a558-22251afc2319",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "VOICE"
+          },
+          {
+            "id": "c4125577-7df9-4d86-a963-0ed8e1c26138",
+            "operator": {
+              "name": "Equals",
+              "value": "Equals",
+              "shortDisplay": "="
+            },
+            "value": "CHAT"
+          }
+        ]
+      },
+      "Chat_Reset_Link": {
+        "position": {
+          "x": 242.4,
+          "y": 416
+        },
+        "isFriendlyName": true
+      }
+    },
+    "Annotations": [],
+    "name": "Humsafar_SubMenu_PWDReset",
+    "description": "Current Working Lab",
+    "type": "contactFlow",
+    "status": "PUBLISHED",
+    "hash": {}
+  },
+  "Actions": [
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "We have sent an SMS with the password reset link to your mobile number. Thank you for calling Humsafar Travels."
+      },
+      "Identifier": "Confirmation Msg",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "656be750-3c47-4d08-a562-ea6fcc574f00",
+        "Errors": [
+          {
+            "NextAction": "Error Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "LambdaFunctionARN": "arn:aws:lambda:ap-southeast-1:AWS_ACCOUNT_ID:function:HumsafarSendPasswordReset",
+        "InvocationTimeLimitSeconds": "5",
+        "InvocationType": "SYNCHRONOUS",
+        "LambdaInvocationAttributes": {
+          "customer_phone": "$.CustomerEndpoint.Address",
+          "webrtc_phone": "$.Attributes.webrtc_phone"
+        },
+        "ResponseValidation": {
+          "ResponseType": "STRING_MAP"
+        }
+      },
+      "Identifier": "PWD Reset SMS",
+      "Type": "InvokeLambdaFunction",
+      "Transitions": {
+        "NextAction": "Confirmation Msg",
+        "Errors": [
+          {
+            "NextAction": "Error Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "We're sorry, we're having trouble completing your request right now. Please try again later or call back during our business hours for the assistance."
+      },
+      "Identifier": "Error Prompt",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "656be750-3c47-4d08-a562-ea6fcc574f00",
+        "Errors": [
+          {
+            "NextAction": "656be750-3c47-4d08-a562-ea6fcc574f00",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "ani_retry": "2"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "No Match Retry",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "Ask & Store ANI",
+        "Errors": [
+          {
+            "NextAction": "Error Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.Attributes.ani_retry"
+      },
+      "Identifier": "ANI Retry",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "No Match Retry",
+        "Conditions": [
+          {
+            "NextAction": "Error Prompt",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "2"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "No Match Retry",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "Attributes": {
+          "webrtc_phone": "$.StoredCustomerInput"
+        },
+        "TargetContact": "Current"
+      },
+      "Identifier": "webrtc_phone",
+      "Type": "UpdateContactAttributes",
+      "Transitions": {
+        "NextAction": "PWD Reset SMS",
+        "Errors": [
+          {
+            "NextAction": "Error Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "StoreInput": "True",
+        "InputTimeLimitSeconds": "5",
+        "Text": "Since you are calling from the web, please enter your mobile number including your country code, such as 9 and 1 for Indian callers.",
+        "DTMFConfiguration": {
+          "DisableCancelKey": "False",
+          "InterdigitTimeLimitSeconds": "5"
+        },
+        "InputValidation": {
+          "CustomValidation": {
+            "MaximumLength": "15"
+          }
+        }
+      },
+      "Identifier": "Ask & Store ANI",
+      "Type": "GetParticipantInput",
+      "Transitions": {
+        "NextAction": "webrtc_phone",
+        "Errors": [
+          {
+            "NextAction": "ANI Retry",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.InitiationMethod"
+      },
+      "Identifier": "Checking Users ANI Method",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "Error Prompt",
+        "Conditions": [
+          {
+            "NextAction": "Ask & Store ANI",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "WEBRTC_API"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "Error Prompt",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {},
+      "Identifier": "656be750-3c47-4d08-a562-ea6fcc574f00",
+      "Type": "DisconnectParticipant",
+      "Transitions": {}
+    },
+    {
+      "Parameters": {
+        "ComparisonValue": "$.Channel"
+      },
+      "Identifier": "Check_Channel",
+      "Type": "Compare",
+      "Transitions": {
+        "NextAction": "Checking Users ANI Method",
+        "Conditions": [
+          {
+            "NextAction": "Checking Users ANI Method",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "VOICE"
+              ]
+            }
+          },
+          {
+            "NextAction": "Chat_Reset_Link",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "CHAT"
+              ]
+            }
+          }
+        ],
+        "Errors": [
+          {
+            "NextAction": "Checking Users ANI Method",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ]
+      }
+    },
+    {
+      "Parameters": {
+        "SkipWhenDTMFBufferEnabled": "false",
+        "Text": "You can reset your password securely here: [Reset Humsafar Password](https://heyimnishat.github.io/aws-cloud-resume-portfolio/). Have a great day!"
+      },
+      "Identifier": "Chat_Reset_Link",
+      "Type": "MessageParticipant",
+      "Transitions": {
+        "NextAction": "656be750-3c47-4d08-a562-ea6fcc574f00",
+        "Errors": [
+          {
+            "NextAction": "Error Prompt",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    }
+  ]
+}

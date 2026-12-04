@@ -1,0 +1,127 @@
+{
+    "widgets": [
+        {
+            "type": "metric",
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 10,
+            "properties": {
+                "metrics": [
+                    [ "AWS/Connect", "ConcurrentCallsPercentage", "InstanceId", "<INSTANCE_ID>", "MetricGroup", "VoiceCalls", { "yAxis": "right", "stat": "Maximum", "region": "ap-southeast-1" } ],
+                    [ ".", "ConcurrentCalls", ".", ".", ".", ".", { "stat": "Maximum", "region": "ap-southeast-1" } ],
+                    [ ".", "CallsPerInterval", ".", ".", ".", ".", { "region": "ap-southeast-1" } ],
+                    [ ".", "ThrottledCalls", ".", ".", ".", ".", { "region": "ap-southeast-1" } ],
+                    [ ".", "CallsBreachingConcurrencyQuota", ".", ".", ".", ".", { "region": "ap-southeast-1" } ],
+                    [ ".", "MissedCalls", ".", ".", ".", ".", { "region": "ap-southeast-1" } ],
+                    [ ".", "CallRecordingUploadError", ".", ".", ".", "CallRecordings", { "region": "ap-southeast-1" } ]
+                ],
+                "view": "timeSeries",
+                "stacked": false,
+                "title": "Voice & Telephony Health",
+                "region": "ap-southeast-1",
+                "stat": "Sum",
+                "period": 300
+            }
+        },
+        {
+            "type": "metric",
+            "x": 12,
+            "y": 0,
+            "width": 12,
+            "height": 9,
+            "properties": {
+                "metrics": [
+                    [ "AWS/Connect", "QueueSize", "InstanceId", "<INSTANCE_ID>", "MetricGroup", "Queue", "QueueName", "Sales Inquiry", { "region": "ap-southeast-1" } ],
+                    [ "...", "VIP_Gold_Queue", { "region": "ap-southeast-1" } ],
+                    [ ".", "LongestQueueWaitTime", ".", ".", ".", ".", ".", ".", { "region": "ap-southeast-1", "yAxis": "right" } ],
+                    [ "...", "Talk2Agent", { "region": "ap-southeast-1", "yAxis": "right" } ],
+                    [ ".", "QueueSize", ".", ".", ".", ".", ".", ".", { "region": "ap-southeast-1" } ],
+                    [ ".", "LongestQueueWaitTime", ".", ".", ".", ".", ".", "Sales Inquiry", { "region": "ap-southeast-1", "yAxis": "right" } ],
+                    [ "...", "BasicQueue", { "region": "ap-southeast-1", "yAxis": "right" } ],
+                    [ ".", "QueueSize", ".", ".", ".", ".", ".", ".", { "region": "ap-southeast-1" } ]
+                ],
+                "view": "timeSeries",
+                "stacked": false,
+                "title": "Queue Operations & Wait Times",
+                "region": "ap-southeast-1",
+                "period": 300,
+                "stat": "Maximum"
+            }
+        },
+        {
+            "type": "metric",
+            "x": 0,
+            "y": 10,
+            "width": 12,
+            "height": 8,
+            "properties": {
+                "metrics": [
+                    [ "AWS/Connect", "ContactFlowErrors", "InstanceId", "<INSTANCE_ID>", "MetricGroup", "ContactFlow", "ContactFlowName", "Humsafar_SubMenu_PWDReset", { "region": "ap-southeast-1" } ],
+                    [ "...", "Humsafar_MainFlowNew", { "region": "ap-southeast-1" } ],
+                    [ ".", "ToInstancePacketLossRate", "Participant", "Agent", "Type of Connection", "WebRTC", "Instance ID", "<INSTANCE_ID>", "Stream Type", "Voice", { "stat": "Maximum", "yAxis": "right", "region": "ap-southeast-1", "label": "Agent Voice WebRTC ToInstancePacketLossRate" } ]
+                ],
+                "view": "timeSeries",
+                "stacked": false,
+                "title": "Flow Errors & WebRTC Voice Quality",
+                "region": "ap-southeast-1",
+                "period": 300,
+                "stat": "Sum"
+            }
+        },
+        {
+            "type": "metric",
+            "x": 12,
+            "y": 9,
+            "width": 12,
+            "height": 9,
+            "properties": {
+                "metrics": [
+                    [ "AWS/Connect", "ConcurrentActiveChatsPercentage", "InstanceId", "<INSTANCE_ID>", "MetricGroup", "Chats", { "region": "ap-southeast-1", "yAxis": "right" } ],
+                    [ ".", "ConcurrentEmails", ".", ".", ".", "Emails", { "region": "ap-southeast-1", "yAxis": "left" } ],
+                    [ ".", "ConcurrentEmailsPercentage", ".", ".", ".", ".", { "region": "ap-southeast-1", "yAxis": "right" } ],
+                    [ ".", "ConcurrentActiveChats", ".", ".", ".", "Chats", { "region": "ap-southeast-1", "yAxis": "left" } ]
+                ],
+                "view": "timeSeries",
+                "stacked": false,
+                "title": "Chat & Email Channel Activity",
+                "region": "ap-southeast-1",
+                "period": 300,
+                "stat": "Maximum"
+            }
+        },
+        {
+            "type": "metric",
+            "x": 0,
+            "y": 18,
+            "width": 12,
+            "height": 8,
+            "properties": {
+                "metrics": [
+                    [ "AWS/Lambda", "Invocations", "FunctionName", "ABC_QueuePosition_Formatter", { "region": "ap-southeast-1", "yAxis": "right", "visible": false } ],
+                    [ ".", "Throttles", ".", ".", { "region": "ap-southeast-1", "yAxis": "right", "visible": false } ],
+                    [ ".", "Duration", ".", ".", { "region": "ap-southeast-1", "stat": "Maximum", "visible": false } ],
+                    [ ".", "Errors", ".", ".", { "region": "ap-southeast-1", "yAxis": "right", "visible": false } ],
+                    [ ".", "Throttles", ".", "HumsafarSendPasswordReset", { "region": "ap-southeast-1", "yAxis": "right" } ],
+                    [ ".", "Errors", ".", ".", { "region": "ap-southeast-1", "yAxis": "right" } ],
+                    [ ".", "Duration", ".", ".", { "region": "ap-southeast-1", "stat": "Maximum" } ],
+                    [ ".", "Invocations", ".", ".", { "region": "ap-southeast-1", "yAxis": "right" } ],
+                    [ ".", "Duration", ".", "HumsafarTravels-ChatTranslationProcessor", { "region": "ap-southeast-1", "stat": "Average", "yAxis": "left" } ],
+                    [ ".", "Invocations", ".", ".", { "region": "ap-southeast-1", "yAxis": "right" } ],
+                    [ ".", "Errors", ".", ".", { "region": "ap-southeast-1", "yAxis": "right" } ],
+                    [ ".", "Throttles", ".", ".", { "region": "ap-southeast-1" } ],
+                    [ ".", "Duration", ".", "HumsafarValidateVipPin", { "region": "ap-southeast-1", "stat": "Maximum" } ],
+                    [ ".", "Invocations", ".", ".", { "region": "ap-southeast-1", "yAxis": "right" } ],
+                    [ ".", "Throttles", ".", ".", { "region": "ap-southeast-1", "yAxis": "right" } ],
+                    [ ".", "Errors", ".", ".", { "region": "ap-southeast-1", "yAxis": "right" } ]
+                ],
+                "view": "timeSeries",
+                "stacked": false,
+                "title": "Backend Lambda Health",
+                "region": "ap-southeast-1",
+                "period": 300,
+                "stat": "Sum"
+            }
+        }
+    ]
+}

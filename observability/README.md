@@ -1,28 +1,28 @@
-```markdown
-# SRE Observability — Humsafar Travels (`ap-southeast-1`)
+# CloudWatch Monitoring — Humsafar Travels (ap-southeast-1)
 
-Single-pane operational visibility for the **Humsafar Travels** Amazon Connect instance via the **`Humsafar-Connect-Observability`** Amazon CloudWatch dashboard.
+I built the `Humsafar-Connect-Observability` dashboard in CloudWatch to monitor voice, queues, chat, email, and Lambda health from one screen.
 
-![Humsafar CloudWatch Observability Dashboard](../docs/screenshots/cloudwatch-observability.png)
+![CloudWatch Dashboard](../docs/screenshots/cloudwatch-observability.png)
 
-## Dashboard Widget Architecture
+## Dashboard Layout
 
-Every widget standardizes **Count** metrics on the **Left Y-axis** and ratio/latency units (**Percent**, **Seconds**, **Milliseconds**) on the **Right Y-axis** to prevent unit-scale flattening.
+To keep the charts readable, I put Count metrics on the Left Y-axis and time/percentage units (Seconds, Milliseconds, Percent) on the Right Y-axis. Mixing units on the same axis flattens the smaller numbers.
 
-| # | Widget Title | Left Y-Axis (`Count`) | Right Y-Axis (`%` / `sec` / `ms`) | Why These Statistics Matter |
-| :--- | :--- | :--- | :--- | :--- |
-| **1** | **Voice & Telephony Health** | `ConcurrentCalls` (`Max`), `CallsPerInterval` (`Sum`), `ThrottledCalls` (`Sum`), `CallsBreachingConcurrencyQuota` (`Sum`), `MissedCalls` (`Sum`), `CallRecordingUploadError` (`Sum`) | `ConcurrentCallsPercentage` (`Max`, `%`) | Tracks total traffic (`Sum`) alongside true concurrency peaks (`Max`) so CPS throttling or quota limits are caught before callers drop. |
-| **2** | **Queue Operations & Wait Times** | `QueueSize` (`Max`) | `LongestQueueWaitTime` (`Max`, `sec`) | Monitors `VIP_Gold_Queue`, `Talk2Agent`, `Sales Inquiry`, and `BasicQueue`. `Max` exposes worst-case caller wait spikes hidden by `Average`. |
-| **3** | **Flow Errors & WebRTC Voice Quality** | `ContactFlowErrors` (`Sum`) | `ToInstancePacketLossRate` (`Max`, `%`) | Correlates IVR logic failures directly with Agent WebRTC media health (flagging network/UDP 3478 degradation well before the 20% severe loss zone). |
-| **4** | **Chat & Email Channel Activity** | `ConcurrentActiveChats` (`Max`), `ConcurrentEmails` (`Max`) | `ConcurrentActiveChatsPercentage` (`Max`, `%`), `ConcurrentEmailsPercentage` (`Max`, `%`) | Separates digital channel concurrency snapshots from voice telephony capacity. |
-| **5** | **Backend Lambda Health** | `Invocations` (`Sum`), `Errors` (`Sum`), `Throttles` (`Sum`) | `Duration` (`Max`, `ms`) | Monitors `HumsafarTravels-ChatTranslationProcessor`, `HumsafarValidateVipPin`, and `HumsafarSendPasswordReset` against Amazon Connect's hard **8,000 ms** synchronous Invoke Lambda timeout. |
+| Widget | Left Axis (Count) | Right Axis | What I Watch Here |
+| :--- | :--- | :--- | :--- |
+| 1. Voice & Telephony Health | ConcurrentCalls (Max), CallsPerInterval (Sum), ThrottledCalls (Sum), CallsBreachingConcurrencyQuota (Sum), MissedCalls (Sum), CallRecordingUploadError (Sum) | ConcurrentCallsPercentage (Max, %) | Overall call volume alongside peak concurrency so I catch throttling or quota limits early. |
+| 2. Queue Operations & Wait Times | QueueSize (Max) | LongestQueueWaitTime (Max, sec) | Tracks VIP_Gold_Queue, Talk2Agent, Sales Inquiry, and BasicQueue. Using Max catches bad wait-time spikes that Average hides. |
+| 3. Flow Errors & WebRTC Voice Quality | ContactFlowErrors (Sum) | ToInstancePacketLossRate (Max, %) | Helps separate IVR flow bugs from agent network or UDP 3478 packet-loss issues. |
+| 4. Chat & Email Channel Activity | ConcurrentActiveChats (Max), ConcurrentEmails (Max) | ConcurrentActiveChatsPercentage (Max, %), ConcurrentEmailsPercentage (Max, %) | Tracks digital channel concurrency separately from voice capacity. |
+| 5. Backend Lambda Health | Invocations (Sum), Errors (Sum), Throttles (Sum) | Duration (Max, ms) | Watches my three Humsafar Lambda functions against Connect's hard 8-second (8,000 ms) synchronous invoke timeout. |
 
-## Planned Alerting (`Humsafar-Connect-Alerts` SNS Topic)
+## Next: CloudWatch Alarms (SNS)
 
-* **Contact Flow Errors Alarm:** Triggers when `ContactFlowErrors` (`Sum`) exceeds `0` within a 5-minute window.
-* **Lambda Execution & Latency Alarm:** Triggers on any Lambda `Errors` or when `Duration` (`Maximum`) approaches the 8-second synchronous Connect invocation ceiling.
-* **Queue Wait / Telephony Throttle Alarm:** Triggers on `ThrottledCalls` / `CallsBreachingConcurrencyQuota` spikes or sustained queue wait-time breaches.
+Next I am wiring three alarms to the `Humsafar-Connect-Alerts` SNS topic for email notifications:
+- Contact flow errors greater than 0 in a 5-minute window
+- Any Lambda error or duration approaching the 8-second Connect limit
+- Telephony throttling or sustained queue wait spikes
 
-## Dashboard Source Export
+## Exported Source
 
-* Sanitized CloudWatch Dashboard JSON: [`Humsafar-Connect-Observability.json`](Humsafar-Connect-Observability.json) *(with `<INSTANCE_ID>` redacted for public sharing)*.
+- Dashboard JSON: [Humsafar-Connect-Observability.json](Humsafar-Connect-Observability.json) (Instance ID removed for public sharing)

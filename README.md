@@ -80,3 +80,24 @@ humsafar-amazon-connect-ccaas/
 ├── terraform/                 # Upcoming Infrastructure-as-Code & CI/CD rebuild
 ├── LICENSE
 └── README.md
+
+
+> **Security Note:** All exported Contact Flow and CloudWatch JSON files in this repository use `<AWS_ACCOUNT_ID>` and `<INSTANCE_ID>` placeholders instead of real AWS IDs.
+
+## Roadmap
+
+- [x] Thin Orchestrator refactor (`Humsafar_MainFlow_v2`) with 3 Flow Modules and dedicated Sub-Flows
+- [x] Multilingual Voice IVR (English & French via Lex V2; Gulf Arabic via Polly `Hala` + DTMF) with Touchtone Buffering
+- [x] Real-time multilingual Chat translation Lambda + Generative AI Knowledge Base (S3 + KMS)
+- [x] International E.164 Queued Callback (`Humsafar_CustomerQueueFlow`)
+- [x] Hosted Communications Widget (Chat + WebRTC Voice) and Inbound Email channel
+- [x] CloudWatch Observability Dashboard (`Humsafar-Connect-Observability`)
+- [ ] Add 3 CloudWatch Alarms with SNS email alerts (`Humsafar-Connect-Alerts`)
+- [ ] Configure Contact Lens QA Evaluation Form and custom vocabulary
+- [ ] Upload sanitized sub-flows, Lambda code, Lex V2 exports, and AI prompt YAML
+- [ ] Rebuild the full stack using Terraform & CI/CD
+
+## Connect With Me
+
+- Portfolio: [heyimnishat.github.io/aws-cloud-resume-portfolio](https://heyimnishat.github.io/aws-cloud-resume-portfolio/)
+- Author: Mohammad Nishat
